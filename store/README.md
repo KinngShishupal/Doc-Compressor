@@ -43,9 +43,9 @@ Also in App content:
 
 ## AdMob before release
 
-1. Create the app in AdMob and add a **Banner** and an **Interstitial** ad unit.
-2. Put the app ID in `app.json` → `react-native-google-mobile-ads.android_app_id`. It is a test ID now.
-3. Put the two unit IDs in `src/ads/config.ts`. Release builds show no ads until they are set; debug builds always use Google's test ads.
+1. ~~Create the app and ad units in AdMob~~ done.
+2. ~~App ID in `app.json`~~ done: `ca-app-pub-8284285672679424~8844500908`.
+3. ~~Unit IDs in `src/ads/config.ts`~~ done (banner `…/5750212511`, interstitial `…/5297293086`). Debug builds always use Google's test ads.
 4. In AdMob → Privacy & messaging, create a **GDPR** message (EEA/UK consent form), and optionally a **US states** message.
 5. Publish an `app-ads.txt` on the developer website listed in your Play listing, with the line AdMob gives you.
 

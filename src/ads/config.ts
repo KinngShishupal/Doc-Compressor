@@ -2,14 +2,14 @@ import { TestIds } from 'react-native-google-mobile-ads';
 
 /**
  * AdMob ad unit IDs from the AdMob console (Apps → Doc Compressor → Ad units).
- * Also replace `android_app_id` in app.json with the real app ID before publishing.
+ * The AdMob app ID lives in app.json (`react-native-google-mobile-ads.android_app_id`).
  *
  * Debug builds always use Google's test ads, so tapping them during development can't get
  * the AdMob account flagged. Release builds show no ads until these are filled in.
  */
 const PRODUCTION_UNITS = {
-  banner: '', // e.g. 'ca-app-pub-1234567890123456/1111111111'
-  interstitial: '', // e.g. 'ca-app-pub-1234567890123456/2222222222'
+  banner: 'ca-app-pub-8284285672679424/5750212511', // "Home banner"
+  interstitial: 'ca-app-pub-8284285672679424/5297293086', // "After batch interstitial"
 };
 
 export const AD_UNITS = __DEV__
