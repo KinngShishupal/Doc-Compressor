@@ -1,7 +1,13 @@
 import React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
-export type IconName = 'download' | 'share' | 'open' | 'refresh';
+export type IconName =
+  | 'download'
+  | 'share'
+  | 'open'
+  | 'refresh'
+  | 'chevronDown'
+  | 'chevronUp';
 
 // 24×24 stroke icons (rounded line style).
 const PATHS: Record<IconName, string[]> = {
@@ -20,6 +26,8 @@ const PATHS: Record<IconName, string[]> = {
     'M19.5 12a7.5 7.5 0 1 1-2.2-5.3',
     'M19.5 4.5v4h-4',
   ],
+  chevronDown: ['M6 9l6 6 6-6'],
+  chevronUp: ['M6 15l6-6 6 6'],
 };
 
 type Props = {
