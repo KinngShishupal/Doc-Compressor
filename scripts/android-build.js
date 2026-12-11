@@ -33,15 +33,15 @@ const isWindows = process.platform === 'win32';
 const gradlew = path.join(androidDir, isWindows ? 'gradlew.bat' : 'gradlew');
 
 console.log(`> ${gradlew} ${target.task}`);
-const result = spawnSync(
-  isWindows ? `"${gradlew}"` : gradlew,
-  [target.task, '--console=plain'],
-  {
-    cwd: androidDir,
-    stdio: 'inherit',
-    shell: isWindows, // .bat files need a shell on Windows
-  },
-);
+const args = [target.task, '--console=plain'];
+// .bat files need cmd.exe on Windows; run it explicitly instead of `shell: true`.
+const result = isWindows
+  ? spawnSync('cmd.exe', ['/d', '/s', '/c', `"${gradlew}" ${args.join(' ')}`], {
+      cwd: androidDir,
+      stdio: 'inherit',
+      windowsVerbatimArguments: true,
+    })
+  : spawnSync(gradlew, args, { cwd: androidDir, stdio: 'inherit' });
 if (result.status !== 0) {
   console.error(`\nGradle ${target.task} failed.`);
   process.exit(result.status ?? 1);
