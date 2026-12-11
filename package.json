@@ -7,7 +7,12 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "android:apk": "node scripts/android-build.js apk",
+    "android:aab": "node scripts/android-build.js aab",
+    "android:apk:debug": "node scripts/android-build.js debug-apk",
+    "android:keystore": "node scripts/create-keystore.js",
+    "android:icons": "node scripts/generate-icons.js"
   },
   "dependencies": {
     "react": "19.2.3",
