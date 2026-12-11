@@ -2,7 +2,7 @@
 
 **Effective date:** 11 December 2026
 
-Doc Compressor ("the app") is published by **[DEVELOPER NAME]**. This policy explains what happens to your information when you use the app on Android.
+Doc Compressor ("the app") is published by **Shishupal Singh**. This policy explains what happens to your information when you use the app on Android.
 
 ## The short version
 
@@ -68,4 +68,4 @@ If this policy changes, the updated version will be published at this same addre
 
 ## Contact
 
-Questions about this policy: **[CONTACT EMAIL]**
+Questions about this policy: [shishupalsingh1947@gmail.com](mailto:shishupalsingh1947@gmail.com)

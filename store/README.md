@@ -9,7 +9,7 @@
 
 `privacy-policy.md` has the same text, if you'd rather paste it into a Google Doc or GitHub page.
 
-Before publishing the policy, replace **[DEVELOPER NAME]** and **[CONTACT EMAIL]** in both policy files.
+Hosted with GitHub Pages at https://kinngshishupal.github.io/Doc-Compressor/store/privacy-policy.html (repo Settings → Pages → `main` / root).
 
 ## Hosting the privacy policy
 
