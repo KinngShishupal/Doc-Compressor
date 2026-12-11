@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+  <!-- Compressed results, shared / opened through FileProvider. -->
+  <cache-path name="compressed" path="compressed/" />
+</paths>
