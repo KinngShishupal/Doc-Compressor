@@ -22,14 +22,14 @@ const RES = path.join(ROOT, 'android/app/src/main/res');
 // A white document page with two chevrons squeezing toward a line: "compress a document".
 
 const GRADIENT = [
-  [0, '#8B6CFF'],
-  [0.55, '#5B8CFF'],
-  [1, '#2DD4E8'],
+  [0, '#FF5C78'],
+  [0.55, '#F0243F'],
+  [1, '#C4122E'],
 ];
 const PAGE = { left: 38, top: 32, right: 70, bottom: 76, radius: 4, fold: 10 };
 const PAGE_COLOR = '#FFFFFF';
-const FOLD_COLOR = '#C9D3FF';
-const GLYPH_COLOR = '#6A4DFF';
+const FOLD_COLOR = '#FFC9D1';
+const GLYPH_COLOR = '#E11D48';
 const GLYPH_STROKE = 3.6;
 const GLYPH = [
   [[48, 45], [54, 51], [60, 45]],

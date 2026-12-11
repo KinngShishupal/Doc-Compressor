@@ -4,7 +4,6 @@ import {
   FlatList,
   Pressable,
   StatusBar,
-  StyleSheet,
   Text,
   ToastAndroid,
   View,
@@ -22,19 +21,20 @@ import { PressableScale } from './src/components/PressableScale';
 import { StatsCard } from './src/components/StatsCard';
 import { useCompressionQueue, type Job } from './src/hooks/useCompressionQueue';
 import { DocCompressor, isSupported } from './src/native/docCompressor';
-import { colors, gradients, shadows } from './src/theme';
+import { makeStyles, useTheme } from './src/theme';
 import { errorMessage } from './src/utils/format';
 
 function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle="light-content" />
+      <ThemedStatusBar />
       <HomeScreen />
     </SafeAreaProvider>
   );
 }
 
 function HomeScreen() {
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const [level, setLevel] = useState<Level>('medium');
   const settings = PRESETS[level];
@@ -188,11 +188,19 @@ function HomeScreen() {
   );
 }
 
+function ThemedStatusBar() {
+  const { scheme } = useTheme();
+  return (
+    <StatusBar barStyle={scheme === "dark" ? "light-content" : "dark-content"} />
+  );
+}
+
 function Separator() {
+  const styles = useStyles();
   return <View style={styles.separator} />;
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, gradients, shadows }) => ({
   screen: { flex: 1, backgroundColor: colors.background },
   glow: {
     position: 'absolute',
@@ -285,6 +293,6 @@ const styles = StyleSheet.create({
   fabPlus: { color: '#fff', fontSize: 24, fontWeight: '400', marginTop: -2 },
   fabText: { color: '#fff', fontSize: 17, fontWeight: '800', letterSpacing: 0.2 },
   disabled: { opacity: 0.4 },
-});
+}));
 
 export default App;

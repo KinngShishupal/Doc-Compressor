@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, gradients, kindStyle } from '../theme';
+import { Text, View } from 'react-native';
+import { kindStyle, makeStyles } from '../theme';
 import { PressableScale } from './PressableScale';
 
 const FEATURES = [
@@ -16,6 +16,7 @@ type Props = {
 };
 
 export function EmptyState({ onPick, supported }: Props) {
+  const styles = useStyles();
   return (
     <View>
       <PressableScale
@@ -55,7 +56,7 @@ export function EmptyState({ onPick, supported }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, gradients, shadows }) => ({
   drop: {
     marginTop: 24,
     alignItems: 'center',
@@ -64,13 +65,13 @@ const styles = StyleSheet.create({
     borderRadius: 26,
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    borderColor: '#3A3F66',
-    backgroundColor: 'rgba(139,108,255,0.05)',
+    borderColor: colors.dashed,
+    backgroundColor: colors.primaryTint,
   },
   plusRing: {
     padding: 8,
     borderRadius: 40,
-    backgroundColor: 'rgba(139,108,255,0.14)',
+    backgroundColor: colors.primaryRing,
   },
   plus: {
     width: 56,
@@ -102,6 +103,7 @@ const styles = StyleSheet.create({
     rowGap: 12,
   },
   feature: {
+    boxShadow: shadows.card,
     width: '48.5%',
     padding: 14,
     borderRadius: 20,
@@ -124,4 +126,4 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   featureText: { color: colors.muted, fontSize: 12, marginTop: 2 },
-});
+}));

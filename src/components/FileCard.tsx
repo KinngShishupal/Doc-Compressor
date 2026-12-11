@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, Text, View } from 'react-native';
 import type { Job } from '../hooks/useCompressionQueue';
-import { colors, gradients, kindStyle } from '../theme';
+import { kindStyle, makeStyles, useTheme } from '../theme';
 import { formatBytes, savedPercent } from '../utils/format';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -25,6 +25,7 @@ export function FileCard({
   onRetry,
   onRemove,
 }: Props) {
+  const styles = useStyles();
   const { file, status, result } = job;
   const kind = kindStyle[file.kind];
   const originalSize = result?.originalSize ?? file.size;
@@ -193,6 +194,8 @@ function ActionButton({
   grow?: boolean;
   accessibilityLabel?: string;
 }) {
+  const styles = useStyles();
+  const { colors } = useTheme();
   const tint = primary ? '#fff' : colors.text;
   return (
     <PressableScale
@@ -213,8 +216,9 @@ function ActionButton({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, gradients, shadows }) => ({
   card: {
+    boxShadow: shadows.card,
     backgroundColor: colors.surface,
     borderRadius: 24,
     padding: 14,
@@ -286,7 +290,7 @@ const styles = StyleSheet.create({
   iconOnly: { width: 46, paddingHorizontal: 0 },
   buttonPrimary: {
     backgroundImage: gradients.brand,
-    boxShadow: '0px 6px 16px rgba(110, 86, 255, 0.35)',
+    boxShadow: shadows.soft,
   },
   buttonSecondary: {
     backgroundColor: colors.surfaceRaised,
@@ -294,4 +298,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   buttonText: { fontSize: 14, fontWeight: '700', letterSpacing: 0.2 },
-});
+}));

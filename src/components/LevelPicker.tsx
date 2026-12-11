@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, Text, View } from 'react-native';
 import type { Level } from '../compressionSettings';
-import { colors, gradients, shadows } from '../theme';
+import { makeStyles } from '../theme';
 
 const OPTIONS: { value: Level; title: string; hint: string }[] = [
   { value: 'low', title: 'Light', hint: 'Best quality' },
@@ -18,6 +18,7 @@ type Props = {
 
 /** Segmented control with a gradient pill that slides to the selection. */
 export function LevelPicker({ value, onChange }: Props) {
+  const styles = useStyles();
   const [width, setWidth] = useState(0);
   const segment = width > 0 ? (width - PAD * 2) / OPTIONS.length : 0;
   const index = OPTIONS.findIndex(o => o.value === value);
@@ -78,8 +79,9 @@ export function LevelPicker({ value, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ colors, gradients, shadows }) => ({
   track: {
+    boxShadow: shadows.card,
     flexDirection: 'row',
     padding: PAD,
     borderRadius: 20,
@@ -101,4 +103,4 @@ const styles = StyleSheet.create({
   titleOn: { color: '#fff' },
   hint: { fontSize: 11, color: colors.faint, marginTop: 2 },
   hintOn: { color: 'rgba(255,255,255,0.8)' },
-});
+}));

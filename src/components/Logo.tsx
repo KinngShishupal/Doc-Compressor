@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { gradients, shadows } from '../theme';
+import { makeStyles } from '../theme';
 
 // Same artwork as the launcher icon (scripts/generate-icons.js), on its 108-unit canvas.
 const PAGE =
@@ -11,6 +11,7 @@ const GLYPH = ['M48,45 L54,51 L60,45', 'M45,57 L63,57', 'M48,69 L54,63 L60,69'];
 
 /** App mark: a document page being squeezed. */
 export function Logo({ size = 44 }: { size?: number }) {
+  const styles = useStyles();
   return (
     <View
       style={[
@@ -19,12 +20,12 @@ export function Logo({ size = 44 }: { size?: number }) {
       ]}>
       <Svg width={size} height={size} viewBox="18 18 72 72">
         <Path d={PAGE} fill="#FFFFFF" />
-        <Path d={FOLD} fill="#C9D3FF" />
+        <Path d={FOLD} fill="#FFC9D1" />
         {GLYPH.map(d => (
           <Path
             key={d}
             d={d}
-            stroke="#6A4DFF"
+            stroke="#E11D48"
             strokeWidth={3.6}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -36,9 +37,9 @@ export function Logo({ size = 44 }: { size?: number }) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ gradients, shadows }) => ({
   tile: {
     backgroundImage: gradients.brand,
     boxShadow: shadows.glow,
   },
-});
+}));

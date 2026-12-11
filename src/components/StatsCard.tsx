@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { gradients, shadows } from '../theme';
+import { Text, View } from 'react-native';
+import { makeStyles } from '../theme';
 import { formatBytes, savedPercent } from '../utils/format';
 
 type Props = {
@@ -11,6 +11,7 @@ type Props = {
 
 /** Gradient hero card with the running total of space saved. */
 export function StatsCard({ before, after, files }: Props) {
+  const styles = useStyles();
   const pct = savedPercent(before, after);
   const remaining = before > 0 ? Math.max(0.02, after / before) : 1;
 
@@ -44,7 +45,7 @@ export function StatsCard({ before, after, files }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(({ gradients, shadows }) => ({
   card: {
     marginTop: 20,
     borderRadius: 26,
@@ -96,4 +97,4 @@ const styles = StyleSheet.create({
   },
   barFill: { height: 8, borderRadius: 4, backgroundColor: '#fff' },
   small: { color: 'rgba(255,255,255,0.85)', fontSize: 12, fontWeight: '600' },
-});
+}));
