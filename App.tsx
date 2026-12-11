@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   FlatList,
@@ -12,6 +12,8 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { AdBanner } from './src/ads/AdBanner';
+import { useAdsSetup, useInterstitial, type AdsState } from './src/ads/useAds';
 import { PRESETS, settingsKey, type Level } from './src/compressionSettings';
 import { EmptyState } from './src/components/EmptyState';
 import { FileCard } from './src/components/FileCard';
@@ -30,6 +32,7 @@ const TUTORIAL_SEEN = 'tutorialSeen';
 
 function App() {
   const [showTutorial, setShowTutorial] = useState(false);
+  const [tutorialChecked, setTutorialChecked] = useState(false);
 
   // First launch after install: the flag isn't set yet, so show the walkthrough.
   useEffect(() => {
@@ -37,8 +40,12 @@ function App() {
       if (!seen) {
         setShowTutorial(true);
       }
+      setTutorialChecked(true);
     });
   }, []);
+
+  // Ask for ad consent only once the tutorial is out of the way.
+  const ads = useAdsSetup(tutorialChecked && !showTutorial);
 
   const closeTutorial = useCallback(() => {
     setShowTutorial(false);
@@ -48,16 +55,24 @@ function App() {
   return (
     <SafeAreaProvider>
       <ThemedStatusBar />
-      <HomeScreen onShowTutorial={() => setShowTutorial(true)} />
+      <HomeScreen ads={ads} onShowTutorial={() => setShowTutorial(true)} />
       {showTutorial && <Onboarding onDone={closeTutorial} />}
     </SafeAreaProvider>
   );
 }
 
-function HomeScreen({ onShowTutorial }: { onShowTutorial: () => void }) {
+function HomeScreen({
+  ads,
+  onShowTutorial,
+}: {
+  ads: AdsState;
+  onShowTutorial: () => void;
+}) {
   const styles = useStyles();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const [footerHeight, setFooterHeight] = useState(0);
+  const showInterstitial = useInterstitial(ads.ready);
   const [level, setLevel] = useState<Level>('medium');
   const settings = PRESETS[level];
   const currentKey = settingsKey(settings);
@@ -79,6 +94,17 @@ function HomeScreen({ onShowTutorial }: { onShowTutorial: () => void }) {
     }
     return { before, after, files, busy };
   }, [jobs]);
+
+  // A finished batch is a natural break: offer an interstitial (it's rate-limited).
+  const prevBusy = useRef(0);
+  useEffect(() => {
+    const batchDone = prevBusy.current > 0 && totals.busy === 0 && totals.files > 0;
+    prevBusy.current = totals.busy;
+    if (batchDone) {
+      const timer = setTimeout(showInterstitial, 900);
+      return () => clearTimeout(timer);
+    }
+  }, [totals.busy, totals.files, showInterstitial]);
 
   const pick = useCallback(async () => {
     try {
@@ -126,7 +152,10 @@ function HomeScreen({ onShowTutorial }: { onShowTutorial: () => void }) {
         keyExtractor={j => j.id}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 120 },
+          {
+            paddingTop: insets.top + 12,
+            paddingBottom: Math.max(insets.bottom + 120, footerHeight + 12),
+          },
         ]}
         ItemSeparatorComponent={Separator}
         showsVerticalScrollIndicator={false}
@@ -197,6 +226,7 @@ function HomeScreen({ onShowTutorial }: { onShowTutorial: () => void }) {
 
       <View
         pointerEvents="box-none"
+        onLayout={e => setFooterHeight(e.nativeEvent.layout.height)}
         style={[styles.footer, { paddingBottom: insets.bottom + 18 }]}>
         <PressableScale
           onPress={pick}
@@ -209,6 +239,11 @@ function HomeScreen({ onShowTutorial }: { onShowTutorial: () => void }) {
             {jobs.length > 0 ? 'Add more files' : 'Choose files'}
           </Text>
         </PressableScale>
+        <AdBanner
+          ready={ads.ready}
+          privacyOptionsRequired={ads.privacyOptionsRequired}
+          onPrivacyOptions={ads.showPrivacyOptions}
+        />
       </View>
     </View>
   );

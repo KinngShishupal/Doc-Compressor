@@ -32,7 +32,7 @@ const PAGES: Page[] = [
   {
     key: 'welcome',
     title: 'Welcome to Doc Compressor',
-    text: 'Make PDFs, photos and Office files smaller in seconds. Everything happens on your phone — nothing is ever uploaded.',
+    text: 'Make PDFs, photos and Office files smaller in seconds. Compression happens right on your phone, so your files are never uploaded.',
     Art: WelcomeArt,
   },
   {
@@ -262,7 +262,7 @@ function WelcomeArt() {
       </Animated.View>
       <View style={styles.badge}>
         <View style={styles.badgeDot} />
-        <Text style={styles.badgeText}>100% on-device</Text>
+        <Text style={styles.badgeText}>On-device compression</Text>
       </View>
     </View>
   );

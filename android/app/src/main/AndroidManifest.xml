@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Needed for ads (AdMob); compression itself never uses the network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Only needed to save into Downloads on Android 9 and below; newer versions use MediaStore. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 

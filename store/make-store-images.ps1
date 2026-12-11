@@ -15,7 +15,7 @@ $slides = @(
   @{ raw = '1-results-light.png'; title = 'Make big files small'; sub = 'PDFs, photos and Office documents in seconds'; dark = $false },
   @{ raw = '2-home-empty.png'; title = 'One tap to start'; sub = 'Pick a single file or a whole batch'; dark = $false },
   @{ raw = '3-levels.png'; title = 'Quality or size: you choose'; sub = 'Light, Balanced or Strong compression'; dark = $false },
-  @{ raw = '4-private.png'; title = '100% private'; sub = 'Everything stays on your phone. Nothing is uploaded.'; dark = $false },
+  @{ raw = '4-private.png'; title = 'Your files stay private'; sub = 'Compressed on your phone, never uploaded'; dark = $false },
   @{ raw = '5-results-dark.png'; title = 'Looks great in dark mode'; sub = 'Follows your phone''s light or dark theme'; dark = $true }
 )
 
