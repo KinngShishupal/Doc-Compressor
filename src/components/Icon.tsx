@@ -7,7 +7,8 @@ export type IconName =
   | 'open'
   | 'refresh'
   | 'chevronDown'
-  | 'chevronUp';
+  | 'chevronUp'
+  | 'help';
 
 // 24×24 stroke icons (rounded line style).
 const PATHS: Record<IconName, string[]> = {
@@ -28,6 +29,11 @@ const PATHS: Record<IconName, string[]> = {
   ],
   chevronDown: ['M6 9l6 6 6-6'],
   chevronUp: ['M6 15l6-6 6 6'],
+  help: [
+    'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+    'M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6',
+    'M12 16.8v.01',
+  ],
 };
 
 type Props = {

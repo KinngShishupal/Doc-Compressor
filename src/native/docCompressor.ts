@@ -40,6 +40,8 @@ type NativeDocCompressor = {
   share(path: string, mime: string): Promise<void>;
   open(path: string, mime: string): Promise<void>;
   clearCache(): Promise<void>;
+  getFlag(key: string): Promise<boolean>;
+  setFlag(key: string, value: boolean): Promise<void>;
 };
 
 const native = NativeModules.DocCompressor as NativeDocCompressor | undefined;
@@ -67,6 +69,12 @@ export const DocCompressor = {
   share: (r: CompressionResult) => module().share(r.path, r.mime),
   open: (r: CompressionResult) => module().open(r.path, r.mime),
   clearCache: () => module().clearCache(),
+
+  /** Persisted boolean; `fallback` is used when the native module isn't available. */
+  getFlag: (key: string, fallback = false): Promise<boolean> =>
+    native ? native.getFlag(key).catch(() => fallback) : Promise.resolve(fallback),
+  setFlag: (key: string, value: boolean): Promise<void> =>
+    native ? native.setFlag(key, value).catch(() => {}) : Promise.resolve(),
 
   async saveToDownloads(r: CompressionResult): Promise<string> {
     // Android 9 and below write to public storage directly and need the legacy permission.

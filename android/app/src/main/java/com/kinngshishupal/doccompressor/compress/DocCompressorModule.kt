@@ -3,6 +3,7 @@ package com.kinngshishupal.doccompressor.compress
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.media.MediaScannerConnection
 import android.net.Uri
@@ -262,6 +263,22 @@ class DocCompressorModule(private val reactContext: ReactApplicationContext) :
     } catch (e: Throwable) {
       promise.reject("E_LAUNCH", e.message ?: "Could not open the file", e)
     }
+  }
+
+  // ------------------------------------------------------------ small prefs
+
+  private val prefs by lazy { reactContext.getSharedPreferences("doc_compressor", Context.MODE_PRIVATE) }
+
+  /** Simple persisted booleans for UI state (e.g. whether the tutorial was seen). */
+  @ReactMethod
+  fun getFlag(key: String, promise: Promise) {
+    promise.resolve(prefs.getBoolean(key, false))
+  }
+
+  @ReactMethod
+  fun setFlag(key: String, value: Boolean, promise: Promise) {
+    prefs.edit().putBoolean(key, value).apply()
+    promise.resolve(null)
   }
 
   @ReactMethod

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   FlatList,
@@ -15,8 +15,10 @@ import {
 import { PRESETS, settingsKey, type Level } from './src/compressionSettings';
 import { EmptyState } from './src/components/EmptyState';
 import { FileCard } from './src/components/FileCard';
+import { Icon } from './src/components/Icon';
 import { LevelPicker } from './src/components/LevelPicker';
 import { Logo } from './src/components/Logo';
+import { Onboarding } from './src/components/Onboarding';
 import { PressableScale } from './src/components/PressableScale';
 import { StatsCard } from './src/components/StatsCard';
 import { useCompressionQueue, type Job } from './src/hooks/useCompressionQueue';
@@ -24,17 +26,37 @@ import { DocCompressor, isSupported } from './src/native/docCompressor';
 import { makeStyles, useTheme } from './src/theme';
 import { errorMessage } from './src/utils/format';
 
+const TUTORIAL_SEEN = 'tutorialSeen';
+
 function App() {
+  const [showTutorial, setShowTutorial] = useState(false);
+
+  // First launch after install: the flag isn't set yet, so show the walkthrough.
+  useEffect(() => {
+    DocCompressor.getFlag(TUTORIAL_SEEN, true).then(seen => {
+      if (!seen) {
+        setShowTutorial(true);
+      }
+    });
+  }, []);
+
+  const closeTutorial = useCallback(() => {
+    setShowTutorial(false);
+    DocCompressor.setFlag(TUTORIAL_SEEN, true);
+  }, []);
+
   return (
     <SafeAreaProvider>
       <ThemedStatusBar />
-      <HomeScreen />
+      <HomeScreen onShowTutorial={() => setShowTutorial(true)} />
+      {showTutorial && <Onboarding onDone={closeTutorial} />}
     </SafeAreaProvider>
   );
 }
 
-function HomeScreen() {
+function HomeScreen({ onShowTutorial }: { onShowTutorial: () => void }) {
   const styles = useStyles();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const [level, setLevel] = useState<Level>('medium');
   const settings = PRESETS[level];
@@ -116,10 +138,14 @@ function HomeScreen() {
                 <Text style={styles.title}>Doc Compressor</Text>
                 <Text style={styles.tagline}>Smaller files, same documents</Text>
               </View>
-              <View style={styles.offline}>
-                <View style={styles.offlineDot} />
-                <Text style={styles.offlineText}>On-device</Text>
-              </View>
+              <PressableScale
+                onPress={onShowTutorial}
+                hitSlop={8}
+                style={styles.helpButton}
+                accessibilityRole="button"
+                accessibilityLabel="How to use Doc Compressor">
+                <Icon name="help" size={22} color={colors.muted} strokeWidth={2} />
+              </PressableScale>
             </View>
 
             {totals.files > 0 && (
@@ -221,23 +247,16 @@ const useStyles = makeStyles(({ colors, gradients, shadows }) => ({
     letterSpacing: -0.4,
   },
   tagline: { fontSize: 13, color: colors.muted, marginTop: 2 },
-  offline: {
-    flexDirection: 'row',
+  helpButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 20,
-    backgroundColor: colors.successSoft,
+    justifyContent: 'center',
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
-  offlineDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-    backgroundColor: colors.success,
-    boxShadow: '0px 0px 6px rgba(52,229,160,0.9)',
-  },
-  offlineText: { color: colors.success, fontSize: 11, fontWeight: '700' },
   section: {
     fontSize: 12,
     fontWeight: '800',
